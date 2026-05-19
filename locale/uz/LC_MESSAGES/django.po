@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: imaan\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-09 07:47+0500\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEditor.com\n"
+
+#: application/settings/defaults.py:148
+msgid "English"
+msgstr "Inglizcha"
+
+#: application/settings/defaults.py:149
+msgid "Russian"
+msgstr "Ruscha"
+
+#: application/settings/defaults.py:150
+msgid "Uzbek"
+msgstr "O'zbekcha"
+
+#: dashboard/templates/base.html:8 dashboard/templates/base.html:45
+#: dashboard/templates/base.html:127 dashboard/templates/dashboard/home.html:4
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
+
+#: dashboard/templates/base.html:48 dashboard/templates/base.html:130
+msgid "Schedule"
+msgstr "Jadval"
+
+#: dashboard/templates/base.html:51 dashboard/templates/base.html:133
+msgid "Attendance"
+msgstr "Davomat"
+
+#: dashboard/templates/base.html:54 dashboard/templates/base.html:136
+msgid "Leads"
+msgstr "Lidlar"
+
+#: dashboard/templates/base.html:57 dashboard/templates/base.html:139
+#, fuzzy
+#| msgid "Is Student"
+msgid "Students"
+msgstr "Talaba"
+
+#: dashboard/templates/base.html:60 dashboard/templates/base.html:142
+#: dashboard/templates/dashboard/home.html:53
+msgid "Groups"
+msgstr "Gruppalar"
+
+#: dashboard/templates/base.html:63 dashboard/templates/base.html:145
+msgid "Employees"
+msgstr "Xodimlar"
+
+#: dashboard/templates/base.html:66 dashboard/templates/base.html:148
+msgid "Courses"
+msgstr "Kurslar"
+
+#: dashboard/templates/base.html:69 dashboard/templates/base.html:151
+msgid "Finance"
+msgstr "Moliya"
+
+#: dashboard/templates/base.html:100
+msgid "User avatar"
+msgstr "Foydalanuvchi avatari"
+
+#: dashboard/templates/base.html:105
+msgid "Profile"
+msgstr "Profil"
+
+#: dashboard/templates/base.html:106
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: dashboard/templates/base.html:107
+msgid "Sign out"
+msgstr "tizimdan chiqish"
+
+#: dashboard/templates/dashboard/home.html:13
+msgid "Order"
+msgstr "Tartib"
+
+#: dashboard/templates/dashboard/home.html:18
+msgid "Come order"
+msgstr "Kelish buyurtmasi"
+
+#: dashboard/templates/dashboard/home.html:23
+#, fuzzy
+#| msgid "Is Student"
+msgid "New student"
+msgstr "Yangi talaba"
+
+#: dashboard/templates/dashboard/home.html:28
+msgid "Active students"
+msgstr "Faol talabalar"
+
+#: dashboard/templates/dashboard/home.html:33
+msgid "Left order"
+msgstr "Ketish buyurtmasi"
+
+#: dashboard/templates/dashboard/home.html:38
+msgid "New leavers"
+msgstr "Yangi ketganlar"
+
+#: dashboard/templates/dashboard/home.html:43
+#, fuzzy
+#| msgid "Is Student"
+msgid "Students left"
+msgstr "Ketgan talabalar"
+
+#: dashboard/templates/dashboard/home.html:48
+msgid "Debtor"
+msgstr "Qarzdor"
+
+#: dashboard/templates/dashboard/home.html:58
+msgid "First payment"
+msgstr "Birinchi to'lov"
+
+#: dashboard/templates/dashboard/home.html:63
+msgid "Frozen"
+msgstr "Muzlatilgan"
+
+#: dashboard/templates/dashboard/home.html:68
+msgid "Archive"
+msgstr "Arxiv"
+
+#: dashboard/templates/dashboard/home.html:82
+msgid "Odd days"
+msgstr "Toq kunlar"
+
+#: dashboard/templates/dashboard/home.html:86
+msgid "Even days"
+msgstr "Juft kunlar"
+
+#: dashboard/templates/dashboard/home.html:89
+msgid "Today"
+msgstr "Bugun"
+
+#: dashboard/templates/dashboard/home.html:97
+msgid "By Group"
+msgstr "Guruh bo'yicha"
+
+#: dashboard/templates/dashboard/home.html:101
+#, fuzzy
+#| msgid "Is Teacher"
+msgid "By Teacher"
+msgstr "O'qituvchi bo'yicha"
+
+#: dashboard/templates/dashboard/home.html:114
+msgid "GROUP"
+msgstr "GURUH"
+
+#: dashboard/templates/dashboard/home.html:114
+msgid "TEACHER"
+msgstr "O'QITUVCHI"
+
+#: dashboard/templates/dashboard/home.html:174
+msgid "No schedules for this day type"
+msgstr "Ushbu kun turi uchun jadval yo'q"
+
+#: users/admin.py:17
+msgid "Personal info"
+msgstr "Shaxsiy ma'lumotlar"
+
+#: users/admin.py:18
+msgid "User Type"
+msgstr "Foydalanuvchi turi"
+
+#: users/admin.py:19
+msgid "Permissions"
+msgstr "Ruxsatnomalar"
+
+#: users/admin.py:20
+msgid "Important dates"
+msgstr "Muhim sanalar"
+
+#: users/models.py:11
+msgid "Phone number"
+msgstr "Telefon raqami"
+
+#: users/models.py:12
+msgid "Full name"
+msgstr "To'liq ism"
+
+#: users/models.py:15
+msgid "Male"
+msgstr "Erkak"
+
+#: users/models.py:16
+msgid "Female"
+msgstr "Ayol"
+
+#: users/models.py:18
+msgid "Gender"
+msgstr "Jins"
+
+#: users/models.py:20
+msgid "Profile Picture"
+msgstr "Profil rasmi"
+
+#: users/models.py:21
+msgid "Status"
+msgstr "Holat"
+
+#: users/models.py:22
+msgid "Is Student"
+msgstr "Talaba"
+
+#: users/models.py:23
+msgid "Is Teacher"
+msgstr "O'qituvchi"
+
+#: users/models.py:25
+msgid "Created At"
+msgstr "Yaratilgan joyi"
+
+#: users/models.py:26
+msgid "Updated At"
+msgstr "Yangilandi"
+
+#: users/models.py:34
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#: users/models.py:35
+msgid "Users"
+msgstr "Foydalanuvchilar"
+
