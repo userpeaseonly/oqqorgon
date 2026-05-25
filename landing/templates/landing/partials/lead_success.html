@@ -1,0 +1,13 @@
+{% load i18n %}
+<div class="h-full flex flex-col items-center justify-center p-12 text-center bg-base-100 rounded-3xl" id="lead-form-container">
+    <div class="w-20 h-20 bg-success text-success-content rounded-full flex items-center justify-center mb-6 shadow-xl">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+    </div>
+    <h3 class="text-3xl font-bold mb-4">{% trans "Request Received!" %}</h3>
+    <p class="text-lg opacity-80 mb-6">{% trans "Thank you, we have received your request. One of our specialists will contact you shortly to provide a quote or answer your questions." %}</p>
+    <button class="btn btn-outline" hx-get="{% url 'landing:lead_form_reset' %}" hx-target="#lead-form-container" hx-swap="outerHTML">
+        {% trans "Send another request" %}
+    </button>
+</div>

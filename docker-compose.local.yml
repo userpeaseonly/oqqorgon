@@ -4,25 +4,12 @@ services:
     build:
       context: .
       dockerfile: ./compose/local/django/Dockerfile
-    image: imaan_web_local
+    image: oqqorgon_web_local
     command: /start
     volumes:
       - .:/app
     ports:
-      - 8010:8010
-    env_file:
-      - ./env/.local
-    depends_on:
-      - db
-
-  bot:
-    build:
-      context: .
-      dockerfile: ./compose/local/django/Dockerfile
-    image: imaan_web_local
-    command: python manage.py run_bot --settings=application.settings.local
-    volumes:
-      - .:/app
+      - 8011:8010
     env_file:
       - ./env/.local
     depends_on:
@@ -31,9 +18,9 @@ services:
   db:
     image: postgres:18
     volumes:
-      - imaan_local_data:/var/lib/postgresql/18/data/
+      - oqqorgon_local_data:/var/lib/postgresql/18/data/
     env_file:
       - ./env/.local
 
 volumes:
-  imaan_local_data:
+  oqqorgon_local_data:

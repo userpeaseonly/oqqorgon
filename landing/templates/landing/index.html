@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% load i18n static widget_tweaks %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero min-h-[70vh] bg-top" style="background-image: url('{{ bg_url }}');">
+  <div class="hero-overlay bg-white/80"></div>
+  <div class="hero-content text-center text-base-content py-20">
+    <div class="max-w-3xl">
+      <h1 class="mb-5 text-5xl md:text-6xl font-bold">{% trans "Oqqo'rg'on temir-beton" %}</h1>
+      <p class="mb-8 text-lg md:text-xl opacity-90">
+        {% trans "oqqo'rg'on temir beton mahsulotlari va maxsus texnika xizmatlari." %}
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <a href="#contact" class="btn btn-neutral btn-lg rounded-none uppercase tracking-widest px-8">{% trans "Get a Custom Quote" %}</a>
+        <a href="#products" class="btn btn-outline border-2 btn-lg rounded-none uppercase tracking-widest px-8">{% trans "View Catalog" %}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Trust Bar -->
+<div class="bg-transparent py-8 border-y border-base-200">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-wrap justify-around items-center gap-8 text-center">
+      <div>
+        <div class="text-4xl font-bold text-primary">30+</div>
+        <div class="text-sm uppercase tracking-wide opacity-70">{% trans "Years in Business" %}</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary">100%</div>
+        <div class="text-sm uppercase tracking-wide opacity-70">{% trans "Certified" %}</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary">1000+</div>
+        <div class="text-sm uppercase tracking-wide opacity-70">{% trans "Partners" %}</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary">50+</div>
+        <div class="text-sm uppercase tracking-wide opacity-70">{% trans "Products and Services" %}</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary">100+</div>
+        <div class="text-sm uppercase tracking-wide opacity-70">{% trans "Employees" %}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Products Section (Alpine Modal State managed here) -->
+<section id="products" class="py-20 relative bg-top bg-cover" style="background-image: url('{{ bg_url }}');" x-data="{ modalOpen: false }">
+  <div class="absolute inset-0 bg-white/60"></div>
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold mb-4">{% trans "Our Products and Services" %}</h2>
+      <p class="text-lg opacity-70 max-w-2xl mx-auto">{% trans "Select a category below to see detailed images and examples of our manufactured concrete materials." %}</p>
+    </div>
+
+    {% if categories %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for category in categories %}
+      <!-- Category Card -->
+      <div class="card rounded-none bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer group border border-base-300 hover:border-neutral"
+           @click="modalOpen = true; document.getElementById('modal-body').innerHTML = '<div class=\'flex justify-center items-center h-[300px]\'><span class=\'loading loading-spinner loading-lg\'></span></div>'; htmx.ajax('GET', '{% url "landing:category_images" category.id %}', {target: '#modal-body', swap: 'innerHTML'})">
+        <figure class="h-64 overflow-hidden relative">
+          {% if category.cover_image %}
+          <img src="{{ category.cover_image.url }}" alt="{{ category.title }}" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+          {% else %}
+          <div class="w-full h-full bg-base-300 flex items-center justify-center">
+            <span class="opacity-50">{% trans "No Image" %}</span>
+          </div>
+          {% endif %}
+          <div class="absolute inset-0 bg-black opacity-10 group-hover:opacity-0 transition-opacity"></div>
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title text-2xl group-hover:text-primary transition-colors">{{ category.title }}</h2>
+          {% if category.description %}
+          <p class="opacity-80 line-clamp-2">{{ category.description }}</p>
+          {% endif %}
+          <div class="card-actions justify-end mt-4">
+            <button class="btn btn-outline btn-sm">{% trans "View Images" %}</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning shadow-lg max-w-lg mx-auto">
+      <div>
+        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current flex-shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+        <span>{% trans "No product categories have been added yet." %}</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- DaisyUI Modal controlled by Alpine -->
+    <dialog class="modal" :class="{ 'modal-open': modalOpen }">
+      <div class="modal-box w-11/12 max-w-5xl">
+        <form method="dialog">
+          <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" @click.prevent="modalOpen = false">✕</button>
+        </form>
+        
+        <div id="modal-body" class="min-h-[300px]">
+            <div class="flex justify-center items-center h-[300px]">
+                <span class="loading loading-spinner text-primary loading-lg"></span>
+            </div>
+        </div>
+      </div>
+      <!-- Click outside to close -->
+      <form method="dialog" class="modal-backdrop" @click.prevent="modalOpen = false">
+        <button>{% trans "close" %}</button>
+      </form>
+    </dialog>
+
+  </div>
+</section>
+
+<!-- Contact Form Section -->
+<section id="contact" class="py-20 relative bg-top bg-cover" style="background-image: url('{{ bg_url }}');">
+  <div class="absolute inset-0 bg-white/60"></div>
+  <div class="container mx-auto px-4 max-w-5xl relative z-10">
+    <div class="bg-base-100 rounded-none md:rounded-sm shadow-2xl overflow-hidden flex flex-col md:flex-row">
+      <!-- Info Pane -->
+      <div class="bg-neutral text-neutral-content p-10 md:w-2/5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-3xl font-bold mb-4">{% trans "Ready to order?" %}</h3>
+          <p class="opacity-90 mb-8">{% trans "Leave your phone number and what you are looking for, and our managers will call you back within 15 minutes." %}</p>
+        </div>
+        <div class="space-y-4">
+          <!-- Social links -->
+          <div class="flex items-center gap-3">
+            <a href="https://www.instagram.com/oqqurgon_beton/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-bold hover:underline transition-all">
+              <svg class="h-6 w-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              @oqqurgon_beton
+            </a>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="https://t.me/BobirRaxmatov8" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-bold hover:underline transition-all">
+              <svg class="h-6 w-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              @BobirRaxmatov8
+            </a>
+          </div>
+          <!-- Phone numbers -->
+          <div class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+            <div class="flex flex-col">
+              <a href="tel:+998905166677" class="font-bold hover:underline transition-all">+998 90 516 66 77</a>
+              <a href="tel:+998905167766" class="font-bold hover:underline transition-all">+998 90 516 77 66</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            <div class="flex flex-col w-full">
+              <span class="font-bold text-lg mb-2">
+                Jizzax Shahar, Mirzo Ulug'bek mahallasi, Toshkent ko'chasi, 6-uy
+              </span>
+              <div class="mt-2 w-full h-40 rounded-none md:rounded-sm overflow-hidden border border-white/20">
+                <iframe src="https://maps.google.com/maps?q=40.098061,67.863598&hl=en&z=14&output=embed" width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Pane (HTMX Enabled) -->
+      <div class="p-10 md:p-14 md:w-3/5" id="lead-form-container">
+        <h3 class="text-3xl font-bold mb-8 text-base-content">{% trans "Request a Call" %}</h3>
+        <form hx-post="{% url 'landing:submit_lead' %}" hx-target="#lead-form-container" hx-swap="outerHTML">
+          <div class="form-control w-full mb-5">
+            <label class="label"><span class="label-text font-bold text-sm uppercase tracking-wide">{% trans "Your Name" %}</span></label>
+            <input type="text" name="name" required placeholder="{% trans 'E.g., Alisher' %}" class="input input-bordered rounded-none border-2 focus:border-neutral w-full bg-base-100" />
+          </div>
+          
+          <div class="form-control w-full mb-5">
+            <label class="label"><span class="label-text font-bold text-sm uppercase tracking-wide">{% trans "Phone Number" %}</span></label>
+            <input type="tel" name="phone_number" required placeholder="+998" value="+998" class="input input-bordered rounded-none border-2 focus:border-neutral w-full bg-base-100" />
+          </div>
+
+          <div class="form-control w-full mb-8">
+            <label class="label"><span class="label-text font-bold text-sm uppercase tracking-wide">{% trans "Interested Material" %} (Optional)</span></label>
+            <select name="category_interest" class="select select-bordered rounded-none border-2 focus:border-neutral w-full bg-base-100 focus:outline-none focus:ring-0">
+              <option value="">{% trans "General Question" %}</option>
+              {% for category in categories %}
+              <option value="{{ category.id }}">{{ category.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-neutral rounded-none btn-lg w-full text-lg tracking-wider">
+            {% trans "Send Request" %}
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

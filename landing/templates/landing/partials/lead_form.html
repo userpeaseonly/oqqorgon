@@ -1,0 +1,33 @@
+{% load i18n %}
+<div class="p-10 md:w-3/5" id="lead-form-container">
+  <h3 class="text-2xl font-bold mb-6">{% trans "Request a Call" %}</h3>
+  <form hx-post="{% url 'landing:submit_lead' %}" hx-target="#lead-form-container" hx-swap="outerHTML">
+    {% csrf_token %}
+    <div class="form-control w-full mb-4">
+      <label class="label"><span class="label-text font-semibold">{% trans "Your Name" %}</span></label>
+      <input type="text" name="name" required placeholder="{% trans 'E.g., Alisher' %}" class="input input-bordered w-full" />
+    </div>
+    
+    <div class="form-control w-full mb-4">
+      <label class="label"><span class="label-text font-semibold">{% trans "Phone Number" %}</span></label>
+      <input type="tel" name="phone_number" required placeholder="+998" value="+998" class="input input-bordered w-full" />
+    </div>
+
+    <div class="form-control w-full mb-6">
+      <label class="label"><span class="label-text font-semibold">{% trans "Interested Material" %} (Optional)</span></label>
+      <select name="category_interest" class="select select-bordered w-full focus:outline-none focus:ring-0">
+        <option value="">{% trans "General Question" %}</option>
+        {% for category in categories %}
+        <option value="{{ category.id }}">{{ category.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-full shadow-lg">
+      {% trans "Send Request" %}
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </button>
+  </form>
+</div>

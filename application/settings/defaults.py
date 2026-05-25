@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     
     # local apps
     'users',
+    'landing',
     
     # third
     'rest_framework',
@@ -91,7 +92,7 @@ LOGOUT_REDIRECT_URL = 'users:login'
 
 ROOT_URLCONF = 'application.urls'
 
-TEMPLATES = [/
+TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [BASE_DIR / 'templates'],
@@ -102,6 +103,7 @@ TEMPLATES = [/
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'landing.context_processors.site_settings',
             ],
         },
     },
@@ -145,7 +147,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = 'en'
+LANGUAGE_CODE = 'uz'
 TIME_ZONE = 'Asia/Tashkent'
 LOCALE_PATHS = [os.path.join(BASE_DIR, "locale")]
 
@@ -155,9 +157,9 @@ USE_TZ = True
 
 gettext = lambda s: s
 LANGUAGES = (
+    ('uz', gettext('O\'zbek')),
+    ('ru', gettext('Русский')),
     ('en', gettext('English')),
-    ('ru', gettext('Russian')),
-    ('uz', gettext('Uzbek')),
 )
 
 # Set default language for all users
@@ -166,7 +168,7 @@ LANGUAGE_COOKIE_AGE = None
 LANGUAGE_COOKIE_DOMAIN = None
 LANGUAGE_COOKIE_PATH = '/'
 
-MODELTRANSLATION_DEFAULT_LANGUAGE = 'en'
+MODELTRANSLATION_DEFAULT_LANGUAGE = 'uz'
 MODELTRANSLATION_TRANSLATION_REGISTRY = 'application.translation'
 
 # Static files (CSS, JavaScript, Images)
@@ -217,8 +219,8 @@ SIMPLE_JWT = {
 
 # DRF Spectacular (Swagger/OpenAPI) Configuration
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Imaan CRM/LMS API',
-    'DESCRIPTION': 'API documentation for Imaan education management system',
+    'TITLE': 'Oqqorgon CRM/LMS API',
+    'DESCRIPTION': 'API documentation for Oqqorgon education management system',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,

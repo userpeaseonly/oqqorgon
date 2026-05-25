@@ -1,0 +1,32 @@
+{% load i18n %}
+<div class="space-y-6">
+    <div class="text-center">
+        <h3 class="font-bold text-3xl">{{ category.title }}</h3>
+        {% if category.description %}
+            <p class="py-4 opacity-80">{{ category.description }}</p>
+        {% endif %}
+    </div>
+
+    {% if images %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for img in images %}
+            <div class="relative overflow-hidden rounded-xl shadow border border-base-200 group">
+                <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:category.title }}" class="w-full h-auto object-cover aspect-video group-hover:scale-105 transition-transform duration-500">
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info shadow-lg py-8">
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current flex-shrink-0 w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>{% trans "More images for this material are coming soon." %}</span>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="modal-action justify-center mt-8">
+        <a href="#contact" class="btn btn-primary btn-wide" @click.prevent="modalOpen = false; document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+            {% trans "Order this material" %}
+        </a>
+    </div>
+</div>

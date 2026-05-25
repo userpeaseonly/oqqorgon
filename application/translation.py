@@ -11,11 +11,11 @@ When adding a new translatable model:
 from modeltranslation.translator import translator, TranslationOptions
 
 # Import models
-# e.g.: from your_app.models import YourModel
+from landing.models import ProductCategory
 
 # Translations
-# class YourModelTranslationOptions(TranslationOptions):
-#     fields = ('title', 'description')
+class ProductCategoryTranslationOptions(TranslationOptions):
+    fields = ('title', 'description')
 
 # Register models
-# translator.register(YourModel, YourModelTranslationOptions)
+translator.register(ProductCategory, ProductCategoryTranslationOptions)
