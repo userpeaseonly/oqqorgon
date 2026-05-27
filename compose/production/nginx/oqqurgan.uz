@@ -1,0 +1,82 @@
+# /etc/nginx/sites-available/oqqurgan.uz
+#
+# SETUP STEPS:
+#   1. Copy this file:
+#        sudo cp oqqurgan.uz /etc/nginx/sites-available/oqqurgan.uz
+#        sudo ln -s /etc/nginx/sites-available/oqqurgan.uz /etc/nginx/sites-enabled/
+#   2. Create static/media dirs:
+#        sudo mkdir -p /var/www/oqqorgon/static /var/www/oqqorgon/media
+#        sudo chown -R www-data:www-data /var/www/oqqorgon
+#   3. Test and reload:
+#        sudo nginx -t && sudo systemctl reload nginx
+#   4. Obtain TLS certificate:
+#        sudo certbot --nginx -d oqqurgan.uz -d www.oqqurgan.uz
+#      Certbot will automatically add the SSL server block below.
+
+# Redirect www → non-www
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.oqqurgan.uz;
+
+    return 301 http://oqqurgan.uz$request_uri;
+}
+
+# Main HTTP server (certbot will convert this to HTTPS)
+server {
+    listen 80;
+    listen [::]:80;
+    server_name oqqurgan.uz;
+
+    # Logs
+    access_log /var/log/nginx/oqqurgan.access.log;
+    error_log  /var/log/nginx/oqqurgan.error.log warn;
+
+    # Static files served directly from host path
+    # (bind-mounted from Django container via docker-compose.prod.yml)
+    location /static/ {
+        alias /var/www/oqqorgon/static/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Media files served directly from host path
+    location /media/ {
+        alias /var/www/oqqorgon/media/;
+        expires 7d;
+        add_header Cache-Control "public";
+        access_log off;
+    }
+
+    # Everything else → Django via Gunicorn on port 8010
+    location / {
+        proxy_pass         http://127.0.0.1:8010;
+        proxy_set_header   Host              $host;
+        proxy_set_header   X-Real-IP         $remote_addr;
+        proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+
+        proxy_connect_timeout 60s;
+        proxy_read_timeout    60s;
+        proxy_send_timeout    60s;
+
+        # WebSocket support (for HTMX SSE if ever needed)
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade    $http_upgrade;
+        proxy_set_header   Connection "upgrade";
+    }
+
+    # Security headers
+    add_header X-Content-Type-Options  nosniff;
+    add_header X-Frame-Options         SAMEORIGIN;
+    add_header Referrer-Policy         "strict-origin-when-cross-origin";
+
+    # Block hidden files (.env, .git, etc.)
+    location ~ /\. {
+        deny all;
+    }
+
+    # Increase upload size for media (profile pics, background images)
+    client_max_body_size 20M;
+}

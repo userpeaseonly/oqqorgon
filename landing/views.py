@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from django.templatetags.static import static
 from .models import ProductCategory, Lead, SiteSettings
+from .telegram import notify_new_lead
 
 def index(request):
     """Main landing page view"""
@@ -31,13 +32,14 @@ def submit_lead(request):
             category = ProductCategory.objects.filter(id=category_id).first()
             
         # Create Lead
-        Lead.objects.create(
+        lead = Lead.objects.create(
             name=name,
             phone_number=phone_number,
             category_interest=category
         )
-        
-        # Here we could also trigger aiogram bot message later!
+
+        # Notify Telegram channel
+        notify_new_lead(lead)
         
         return render(request, 'landing/partials/lead_success.html')
     return HttpResponse("Invalid request", status=400)

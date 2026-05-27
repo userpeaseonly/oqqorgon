@@ -238,6 +238,7 @@ ESKIZ_FROM = os.getenv('ESKIZ_FROM', '4546')  # Default Eskiz sender ID
 
 # Telegram Bot
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '')
+TELEGRAM_LEADS_CHAT_ID = os.getenv('TELEGRAM_LEADS_CHAT_ID', '')
 
 # Sipuni VoIP credentials
 SIPUNI_USER = os.getenv('SIPUNI_USER', '')
