@@ -81,3 +81,19 @@ class Lead(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.phone_number}"
+
+
+class Partner(models.Model):
+    name = models.CharField(max_length=255, verbose_name="Partner Name")
+    logo = models.ImageField(upload_to='partners/', verbose_name="Partner Logo")
+    website = models.URLField(blank=True, null=True, verbose_name="Website")
+    order = models.PositiveIntegerField(default=0, verbose_name="Display Order")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+
+    class Meta:
+        ordering = ['order', 'name']
+        verbose_name = "Partner"
+        verbose_name_plural = "Partners"
+
+    def __str__(self):
+        return self.name

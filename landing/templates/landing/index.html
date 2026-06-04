@@ -47,6 +47,63 @@
   </div>
 </div>
 
+<!-- Partners Section -->
+<section id="partners" class="py-16 bg-base-100 border-b border-base-200 overflow-hidden"
+         x-data="partnerCarousel()"
+         x-init="init()">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold mb-3">{% trans "Our Partners" %}</h2>
+      <p class="opacity-70 max-w-2xl mx-auto">{% trans "Trusted by our partners." %}</p>
+    </div>
+
+    {% if partners %}
+    <!-- Carousel track -->
+    <div class="relative max-w-3xl mx-auto" @mouseenter="pause()" @mouseleave="resume()">
+      <div class="overflow-hidden">
+        <div class="flex transition-transform duration-500 ease-in-out"
+             :style="{ transform: `translateX(-${current * 100}%)` }">
+          {% for partner in partners %}
+          <div class="w-full min-w-full flex-shrink-0 px-8">
+            <div class="bg-base-100 border border-base-300 p-6 h-28 flex items-center justify-center hover:border-neutral transition-colors" title="{{ partner.name }}">
+              {% if partner.website %}
+              <a href="{{ partner.website }}" target="_blank" rel="noopener noreferrer" class="w-full h-full flex items-center justify-center">
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="max-h-20 w-auto object-contain" loading="lazy" />
+              </a>
+              {% else %}
+              <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="max-h-20 w-auto object-contain" loading="lazy" />
+              {% endif %}
+            </div>
+            <p class="text-center text-sm opacity-60 mt-2 truncate">{{ partner.name }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Prev / Next buttons -->
+      <button @click="prev()" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 btn btn-circle btn-sm btn-ghost bg-base-100/80 shadow" aria-label="Previous">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button @click="next()" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 btn btn-circle btn-sm btn-ghost bg-base-100/80 shadow" aria-label="Next">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+    <!-- Dots -->
+    <div class="flex justify-center gap-2 mt-6">
+      {% for partner in partners %}
+      <button @click="goTo({{ forloop.counter0 }})"
+              class="w-2.5 h-2.5 rounded-full transition-all duration-300"
+              :class="current === {{ forloop.counter0 }} ? 'bg-neutral scale-125' : 'bg-base-300 hover:bg-neutral/40'"
+              :aria-label="'Go to slide {{ forloop.counter }}'"></button>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center opacity-60">{% trans "Partners will appear here soon." %}</p>
+    {% endif %}
+  </div>
+</section>
+
 <!-- Products Section (Alpine Modal State managed here) -->
 <section id="products" class="py-20 relative bg-top bg-cover" style="background-image: url('{{ bg_url }}');" x-data="{ modalOpen: false }">
   <div class="absolute inset-0 bg-white/60"></div>
@@ -197,4 +254,53 @@
     </div>
   </div>
 </section>
+
+<script>
+function partnerCarousel() {
+  return {
+    current: 0,
+    total: {{ partners|length }},
+    interval: null,
+    delay: 3000,
+
+    init() {
+      this.startAuto();
+    },
+
+    next() {
+      this.current = (this.current + 1) % this.total;
+      this.resetAuto();
+    },
+
+    prev() {
+      this.current = (this.current - 1 + this.total) % this.total;
+      this.resetAuto();
+    },
+
+    goTo(idx) {
+      this.current = idx;
+      this.resetAuto();
+    },
+
+    startAuto() {
+      this.interval = setInterval(() => {
+        this.current = (this.current + 1) % this.total;
+      }, this.delay);
+    },
+
+    resetAuto() {
+      clearInterval(this.interval);
+      this.startAuto();
+    },
+
+    pause() {
+      clearInterval(this.interval);
+    },
+
+    resume() {
+      this.startAuto();
+    }
+  };
+}
+</script>
 {% endblock %}

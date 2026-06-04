@@ -1,6 +1,6 @@
 from django.contrib import admin
 from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
-from .models import ProductCategory, ProductImage, Lead, SiteSettings
+from .models import ProductCategory, ProductImage, Lead, SiteSettings, Partner
 
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
@@ -40,3 +40,10 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         return HttpResponseRedirect(
             reverse('admin:landing_sitesettings_change', args=[obj.pk])
         )
+
+
+@admin.register(Partner)
+class PartnerAdmin(admin.ModelAdmin):
+    list_display = ('name', 'order', 'is_active')
+    list_editable = ('order', 'is_active')
+    search_fields = ('name',)

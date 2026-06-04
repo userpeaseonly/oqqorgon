@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-26 01:57+0500\n"
+"POT-Creation-Date: 2026-06-02 17:41+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,11 +69,25 @@ msgstr "Products and Services"
 msgid "Employees"
 msgstr "Employees"
 
-#: landing/templates/landing/index.html:55 theme/templates/base.html:124
+#: landing/templates/landing/index.html:54
+#, fuzzy
+#| msgid "Partners"
+msgid "Our Partners"
+msgstr "Our Partners"
+
+#: landing/templates/landing/index.html:55
+msgid "Trusted by our partners."
+msgstr "Trusted by our partners."
+
+#: landing/templates/landing/index.html:73
+msgid "Partners will appear here soon."
+msgstr "Partners will appear here soon."
+
+#: landing/templates/landing/index.html:83 theme/templates/base.html:124
 msgid "Our Products and Services"
 msgstr "Our Products and Services"
 
-#: landing/templates/landing/index.html:56
+#: landing/templates/landing/index.html:84
 msgid ""
 "Select a category below to see detailed images and examples of our "
 "manufactured concrete materials."
@@ -81,27 +95,27 @@ msgstr ""
 "Select a category below to see detailed images and examples of our "
 "manufactured concrete materials."
 
-#: landing/templates/landing/index.html:70
+#: landing/templates/landing/index.html:98
 msgid "No Image"
 msgstr "No Image"
 
-#: landing/templates/landing/index.html:81
+#: landing/templates/landing/index.html:109
 msgid "View Images"
 msgstr "View Images"
 
-#: landing/templates/landing/index.html:91
+#: landing/templates/landing/index.html:119
 msgid "No product categories have been added yet."
 msgstr "No product categories have been added yet."
 
-#: landing/templates/landing/index.html:111
+#: landing/templates/landing/index.html:139
 msgid "close"
 msgstr "close"
 
-#: landing/templates/landing/index.html:126
+#: landing/templates/landing/index.html:154
 msgid "Ready to order?"
 msgstr "Ready to order?"
 
-#: landing/templates/landing/index.html:127
+#: landing/templates/landing/index.html:155
 msgid ""
 "Leave your phone number and what you are looking for, and our managers will "
 "call you back within 15 minutes."
@@ -109,38 +123,38 @@ msgstr ""
 "Leave your phone number and what you are looking for, and our managers will "
 "call you back within 15 minutes."
 
-#: landing/templates/landing/index.html:167
+#: landing/templates/landing/index.html:195
 #: landing/templates/landing/partials/lead_form.html:3
 msgid "Request a Call"
 msgstr "Request a Call"
 
-#: landing/templates/landing/index.html:170
+#: landing/templates/landing/index.html:198
 #: landing/templates/landing/partials/lead_form.html:7
 msgid "Your Name"
 msgstr "Your Name"
 
-#: landing/templates/landing/index.html:171
+#: landing/templates/landing/index.html:199
 #: landing/templates/landing/partials/lead_form.html:8
 msgid "E.g., Alisher"
 msgstr "E.g., John"
 
-#: landing/templates/landing/index.html:175
+#: landing/templates/landing/index.html:203
 #: landing/templates/landing/partials/lead_form.html:12
 #: users/templates/users/login.html:188
 msgid "Phone Number"
 msgstr "Phone number"
 
-#: landing/templates/landing/index.html:180
+#: landing/templates/landing/index.html:208
 #: landing/templates/landing/partials/lead_form.html:17
 msgid "Interested Material"
 msgstr "Interested Material"
 
-#: landing/templates/landing/index.html:182
+#: landing/templates/landing/index.html:210
 #: landing/templates/landing/partials/lead_form.html:19
 msgid "General Question"
 msgstr "General Question"
 
-#: landing/templates/landing/index.html:190
+#: landing/templates/landing/index.html:218
 #: landing/templates/landing/partials/lead_form.html:27
 msgid "Send Request"
 msgstr "Send Request"

@@ -1,18 +1,27 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from django.templatetags.static import static
-from .models import ProductCategory, Lead, SiteSettings
+from .models import ProductCategory, Lead, SiteSettings, Partner
 from .telegram import notify_new_lead
 
 def index(request):
     """Main landing page view"""
     categories = ProductCategory.objects.filter(is_active=True)
+    partners = Partner.objects.filter(is_active=True)
     settings = SiteSettings.get()
     if settings.background_image:
         bg_url = settings.background_image.url
     else:
         bg_url = static('images/background_image.png')
-    return render(request, 'landing/index.html', {'categories': categories, 'bg_url': bg_url})
+    return render(
+        request,
+        'landing/index.html',
+        {
+            'categories': categories,
+            'partners': partners,
+            'bg_url': bg_url,
+        }
+    )
 
 def category_images(request, category_id):
     """HTMX endpoint to retrieve gallery inside Alpine Modal"""
